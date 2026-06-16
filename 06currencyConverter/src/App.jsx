@@ -15,13 +15,14 @@ function App() {
     setFromValue(toValue);
     setToValue(fromValue);
 
-    setConvertedAmount(amount);
+    const tempAmount = amount;
     setAmount(convertedAmount);
+    setConvertedAmount(tempAmount);
   };
 
   const convert = () => {
-    setConvertedAmount(amount * currencyInfo[toValue]);
-    console.log(amount * currencyInfo[toValue]);
+    if (currencyInfo && currencyInfo[toValue])
+      setConvertedAmount(amount * currencyInfo[toValue]);
   };
 
   return (

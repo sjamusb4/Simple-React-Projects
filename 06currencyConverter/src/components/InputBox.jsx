@@ -24,7 +24,7 @@ function InputBox({
           type="number"
           placeholder="Amount"
           disabled={amountDisable}
-          value={amount}
+          value={amount === 0 ? "" : amount}
           onChange={(e) =>
             onAmountChange && onAmountChange(Number(e.target.value))
           }
@@ -38,8 +38,8 @@ function InputBox({
           onChange={(e) => onCurrencyChange && onCurrencyChange(e.target.value)}
           disabled={currencyDisable}
         >
-          {currencyOptions.map((currency, index) => (
-            <option key={index} value={currency}>
+          {currencyOptions.map((currency) => (
+            <option key={currency} value={currency}>
               {currency.toString().toUpperCase()}
             </option>
           ))}
